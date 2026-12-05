@@ -1,0 +1,12 @@
+{
+ "tag": "released_qq",
+ "n": 1395,
+ "exact_match": 0.6279569892473118,
+ "exact_match_se": 0.012941196171654125,
+ "content_match": 0.706810035842294,
+ "valid": 1.0,
+ "eval_seconds": 18.121941328048706,
+ "pair": "qq",
+ "checkpoint": "Transluce/input_ablation_qwen3_8b_qwen3_8b_hint@c1c08d59d9cc8e2b8f25f96c6cc54ba82fa91863",
+ "target": "qwen"
+}

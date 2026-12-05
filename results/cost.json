@@ -1,0 +1,12 @@
+{
+ "gpu": "H100 80GB, preemptible, max_containers=1",
+ "ledger_rows_usd_est": {
+  "smoke": 1.1,
+  "smoke_attempt_failed_dataset_timeout": 0.45,
+  "released_checkpoint_eval": 1.1,
+  "probe_untrained_and_simulate": 0.9,
+  "lora_grid_seed0_4_pairs_2_epochs": 5.3
+ },
+ "total_usd_est": 8.85,
+ "note": "estimates from container time at list price; Modal dashboard is authoritative; per-run train seconds are in results/raw/*/metrics.json"
+}

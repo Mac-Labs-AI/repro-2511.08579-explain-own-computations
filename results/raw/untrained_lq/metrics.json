@@ -1,0 +1,11 @@
+{
+ "tag": "untrained_lq",
+ "n": 1395,
+ "exact_match": 0.0,
+ "exact_match_se": 0.0,
+ "content_match": 0.0,
+ "valid": 0.0,
+ "eval_seconds": 26.38389015197754,
+ "explainer": "meta-llama/Llama-3.1-8B-Instruct",
+ "target": "qwen"
+}

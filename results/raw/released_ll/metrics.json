@@ -1,0 +1,12 @@
+{
+ "tag": "released_ll",
+ "n": 1395,
+ "exact_match": 0.18064516129032257,
+ "exact_match_se": 0.010300589362430501,
+ "content_match": 0.24731182795698925,
+ "valid": 1.0,
+ "eval_seconds": 15.912888288497925,
+ "pair": "ll",
+ "checkpoint": "Transluce/input_ablation_llama3.1_8b_instruct_llama3.1_8b_instruct@81e6d460f6a679c8f8d4e814bb18e19d0910a310",
+ "target": "llama"
+}

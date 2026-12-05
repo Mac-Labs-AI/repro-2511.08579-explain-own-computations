@@ -1,0 +1,11 @@
+{
+ "tag": "untrained_qq",
+ "n": 1395,
+ "exact_match": 0.0,
+ "exact_match_se": 0.0,
+ "content_match": 0.0,
+ "valid": 0.0,
+ "eval_seconds": 11.496299743652344,
+ "explainer": "Qwen/Qwen3-8B",
+ "target": "qwen"
+}
