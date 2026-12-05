@@ -1,0 +1,12 @@
+{
+ "tag": "lora_ll_s2_ep1",
+ "n": 1395,
+ "exact_match": 0.6387096774193548,
+ "exact_match_se": 0.012861535145589421,
+ "content_match": 0.739068100358423,
+ "valid": 1.0,
+ "eval_seconds": 26.610450983047485,
+ "pair": "ll",
+ "seed": 2,
+ "epoch": 1
+}

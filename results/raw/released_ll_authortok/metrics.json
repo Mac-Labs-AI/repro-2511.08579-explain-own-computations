@@ -1,0 +1,13 @@
+{
+ "tag": "released_ll_authortok",
+ "n": 1395,
+ "exact_match": 0.182078853046595,
+ "exact_match_se": 0.010332332394110641,
+ "content_match": 0.24946236559139784,
+ "valid": 1.0,
+ "eval_seconds": 15.550989151000977,
+ "pair": "ll",
+ "checkpoint": "Transluce/input_ablation_llama3.1_8b_instruct_llama3.1_8b_instruct@81e6d460f6a679c8f8d4e814bb18e19d0910a310",
+ "target": "llama",
+ "note": "extra BOS as in tokenizer(text) defaults"
+}

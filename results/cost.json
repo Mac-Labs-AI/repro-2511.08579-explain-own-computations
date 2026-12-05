@@ -1,12 +1,31 @@
 {
  "gpu": "H100 80GB, preemptible, max_containers=1",
- "ledger_rows_usd_est": {
-  "smoke": 1.1,
-  "smoke_attempt_failed_dataset_timeout": 0.45,
-  "released_checkpoint_eval": 1.1,
-  "probe_untrained_and_simulate": 0.9,
-  "lora_grid_seed0_4_pairs_2_epochs": 5.3
+ "source": "Modal billing report for 2026-12-05, America/New_York, by app id",
+ "apps_usd": {
+  "smoke_attempt1_dataset_timeout": {
+   "app": "ap-USPJHdcfLTZvW3o1ifmOP2",
+   "usd": 0.2
+  },
+  "smoke_qq_120steps": {
+   "app": "ap-Nr9i9SPOr088dAKuyb9j1p",
+   "usd": 0.13
+  },
+  "seed0_extras_and_lora_grid": {
+   "app": "ap-Fr6prGxfkiCrXIO6vayyEt",
+   "usd": 5.46,
+   "note": "released-checkpoint eval, untrained/simulate probe, and four LoRA pairs seed 0"
+  },
+  "run_diag": {
+   "app": "ap-BmZQZu8ZoBXY7yN9LaPezP",
+   "usd": 0.22
+  },
+  "lora_grid_seeds_1_and_2": {
+   "app": "ap-IgHc9ZIMgisjFFLf0xz8Ly",
+   "usd": 9.28
+  }
  },
- "total_usd_est": 8.85,
- "note": "estimates from container time at list price; Modal dashboard is authoritative; per-run train seconds are in results/raw/*/metrics.json"
+ "round_diag_plus_seeds_1_2_usd": 9.5,
+ "seed0_era_usd": 5.79,
+ "total_usd_actual": 15.29,
+ "note": "Figures rounded from a workspace billing report that summed to $15.294. The Modal dashboard is authoritative. The seeds 1-2 plus diag round ($9.50) stayed under the $11 cap."
 }

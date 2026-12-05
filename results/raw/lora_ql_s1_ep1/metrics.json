@@ -1,0 +1,12 @@
+{
+ "tag": "lora_ql_s1_ep1",
+ "n": 1395,
+ "exact_match": 0.5799283154121864,
+ "exact_match_se": 0.013214835379926035,
+ "content_match": 0.6867383512544802,
+ "valid": 1.0,
+ "eval_seconds": 29.515101194381714,
+ "pair": "ql",
+ "seed": 1,
+ "epoch": 1
+}

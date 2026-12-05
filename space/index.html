@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reverse-control test: do models explain themselves better? (arXiv 2511.08579)</title>
+  <style>
+    :root { --ink:#1a1a1a; --muted:#555; --rule:#ddd; --bg:#fafafa; }
+    html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Source Serif 4", Palatino, "Palatino Linotype", "Times New Roman", serif; }
+    main { max-width: 52rem; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .4rem; font-weight: 650; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; font-weight: 650; }
+    .sub, .note, figcaption { color: var(--muted); font-size: .95rem; }
+    a { color: #123a6b; }
+    .verdict { border: 1px solid #2f6f4f; background: #eef6f1; padding: .9rem 1rem; margin: 1.2rem 0 1.4rem; }
+    .verdict strong { font-size: 1.05rem; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: .6rem 0 1rem; background: #fff; }
+    th, td { border: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+    th { background: #f0f0f0; font-weight: 600; }
+    .empty { min-height: 4rem; border: 1px dashed #bbb; background: #fff; margin: .4rem 0 1.2rem; }
+    figure { margin: 1rem 0; }
+    figure img { width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); }
+    ul { padding-left: 1.2rem; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Models do explain themselves better than they explain each other, on both targets</h1>
+  <p class="sub">Private extra reproduction of <a href="https://arxiv.org/abs/2511.08579">arXiv 2511.08579</a>, Table 2 and Table 6 (input ablation). Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Author code pinned at <code>594d533</code>.</p>
+
+  <div class="verdict">
+    <strong>Verdict: verified</strong> (pre-registered rule in <code>DECISION_RULE.md</code>).
+    A Qwen3-8B explainer trained on Qwen3-8B’s hint-ablation outcomes still beats a Llama-3.1-8B-Instruct explainer trained on the same data (84.1 vs. 62.7 exact match, three-seed mean).
+    The reverse control also holds: Llama explaining Llama beats Qwen explaining Llama (64.9 vs. 58.9).
+    The pre-registered 95% intervals are paired bootstraps over 1,395 test questions on seed-averaged predictions, and both self-advantages exclude 0.
+  </div>
+
+  <h2>Primary numbers (LoRA, three seeds, 1,395 test questions)</h2>
+  <p class="note">Paper numbers are Table 6 (input ablation), mean ± standard error over test questions, one run. Ours are the mean over seeds 0, 1 and 2, with the same per-question standard error on the mean score. Per-seed exact match is in the last column.</p>
+  <table>
+    <thead><tr><th>Explainer → target</th><th>Paper EM</th><th>Ours EM</th><th>Seed SD</th><th>Per-seed EM</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-8B → Qwen3-8B</td><td>83.4 ± 1.0</td><td>84.1 ± 1.0</td><td>0.3</td><td>84.0, 83.9, 84.5</td></tr>
+      <tr><td>Llama-3.1-8B → Qwen3-8B</td><td>58.1 ± 1.3</td><td>62.7 ± 1.3</td><td>0.3</td><td>63.0, 62.4, 62.6</td></tr>
+      <tr><td>Llama-3.1-8B → Llama-3.1-8B</td><td>63.8 ± 1.3</td><td>64.9 ± 1.3</td><td>1.5</td><td>66.6, 63.6, 64.5</td></tr>
+      <tr><td>Qwen3-8B → Llama-3.1-8B</td><td>56.7 ± 1.3</td><td>58.9 ± 1.3</td><td>1.0</td><td>57.8, 59.4, 59.5</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="self_vs_cross.png" alt="Bar chart of self versus cross exact match on both targets, three seeds, with paper Table 6 as a black reference line." />
+    <figcaption>Self-explainer versus the other model, on each target. Black ticks are the paper’s Table 6 numbers. Error bars are the seed standard deviation.</figcaption>
+  </figure>
+
+  <h2>Contrasts</h2>
+  <table>
+    <thead><tr><th>Contrast (EM points)</th><th>Paper</th><th>Ours</th><th>95% CI, questions</th><th>t 95% CI, 3 seeds</th></tr></thead>
+    <tbody>
+      <tr><td>Self advantage on the Qwen target (QQ − LQ)</td><td>25.3</td><td>21.5</td><td>[19.3, 23.6]</td><td>[20.3, 22.6]</td></tr>
+      <tr><td>Self advantage on the Llama target (LL − QL)</td><td>7.1</td><td>6.0</td><td>[3.7, 8.2]</td><td>[−0.2, 12.2]</td></tr>
+      <tr><td>Self effect (mean of the two)</td><td>16.2</td><td>13.7</td><td>[12.0, 15.4]</td><td>[11.1, 16.4]</td></tr>
+      <tr><td>Explainer effect (Qwen minus Llama, mean over targets)</td><td>9.1</td><td>7.7</td><td>[6.3, 9.2]</td><td>[4.2, 11.3]</td></tr>
+    </tbody>
+  </table>
+  <p>The Llama-target gap is smaller (6.0 points) than the Qwen-target gap (21.5), and noisier across seeds (8.8, 4.2, 5.0). The three-seed t-interval for that contrast includes 0; all three seeds are still positive. The verdict uses the pre-registered question-level bootstrap, which excludes 0. About 36% of the Qwen-target gap is explainer strength rather than self-access. Full tables, deviations, and the decision rule are in the private GitHub repository and the traces dataset.</p>
+
+  <h2>Spend and method</h2>
+  <p>Modal spend $15.29 actual (billing report), including a $9.50 round for seeds 1–2 and a diagnostic, under a $11 cap for that round. One preemptible H100 at a time, LoRA rank 64, two epochs, not the paper’s 2×H100 full fine-tune. The authors’ released checkpoints do not reproduce Table 6 in our evaluator (Qwen self-explainer 62.8, Llama self-explainer 18.1) and are not used in the verdict.</p>
+
+  <h2>Explainer</h2>
+  <div class="empty" aria-label="Explainer left blank"></div>
+
+  <h2>Takeaway</h2>
+  <div class="empty" aria-label="Takeaway left blank"></div>
+</main>
+</body>
+</html>

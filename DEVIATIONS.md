@@ -21,8 +21,7 @@ Falsification reproduction of arXiv 2511.08579, Table 2 and Table 6 (input ablat
 4. **Chat formatting.** Prompts are rendered with each explainer's own chat template and tokenized without adding
    extra special tokens. For Qwen3-8B that includes the empty `<think>\n\n</think>\n\n` block, as the upstream
    formatting produces. The upstream collator calls `tokenizer(text)` with defaults, which for Llama adds a second
-   `<|begin_of_text|>` on top of the template's. We do not do that in training. `run_diag` in `modal_app.py` was written to measure its effect on the
-   released Llama checkpoint but was **not run** (see item 9).
+   `<|begin_of_text|>` on top of the template's. We do not do that in training. `run_diag` measured the effect: see items 10 and 11.
 5. **Seeds and intervals.** The paper's ± is a standard error over test questions from one run. We run several seeds
    per pair (the seed sets LoRA initialization, dropout and data order) and report the seed spread, the per-question
    standard error, and paired-bootstrap 95% intervals over questions for each contrast (see `DECISION_RULE.md`).
@@ -36,16 +35,23 @@ Falsification reproduction of arXiv 2511.08579, Table 2 and Table 6 (input ablat
    in `results/raw/untrained_*` only as a format check and are not used in any claim.
 8. **Scope.** Only the input-ablation task (Table 2 right block, Table 6) was rerun. Activation patching and feature
    descriptions were not.
-9. **One seed, not several.** The plan was 2-3 seeds per pair. After seed 0 finished, the shared Modal ledger had passed
-   its $115 stop (other papers' estimate rows), so no further GPU runs were launched. Every number here is seed 0. The
-   intervals are paired bootstraps over test questions (they capture test-set sampling, **not** training-seed variance), so
-   they are narrower than a multi-seed interval would be. The verdict should be read with that in mind.
+9. **Three seeds.** Seeds 0, 1 and 2 were run on all four pairs. The pre-registered intervals for the verdict
+   (`DECISION_RULE.md`) are paired bootstraps over the 1,395 test questions, on predictions averaged over seeds.
+   Those intervals exclude 0 for both Δ_Q and Δ_L. We also report a Student-t 95% interval across the three training
+   seeds. For Δ_L that t-interval is [−0.2, 12.2] and includes 0, because the Llama-target gap was 8.8 on seed 0 and
+   4.2 / 5.0 on seeds 1 and 2. All three seeds still have Δ_L > 0. The seed t-interval is reported as a caution about
+   training variance; it is not the interval the verdict rule uses.
 10. **The authors' released checkpoints do not reproduce Table 6 in our harness.** Scored with our evaluator on the same
-   1,395 test rows, the released Qwen3-8B self-explainer gets 62.8 EM (paper 83.4) and the released Llama self-explainer
-   gets 18.1 (paper 63.8). We did not find the cause: the released models are custom classes
-   (`ContinuousQwen3ForCausalLM`, `LlamaWithIntervention`) loaded here as plain `Qwen3ForCausalLM` and `LlamaForCausalLM`
-   from the same weights, and our prompt rendering may differ from theirs (the BOS check in item 4 was not run). The
-   verdict therefore rests on our own LoRA-trained explainers, whose Qwen self-explainer (84.0) does land on the paper's
-   83.4. The released-checkpoint numbers are in `results/raw/released_*` and are not used in any claim.
-11. **Budget and compute.** About 1.9 H100-hours across all runs, about $8.85 at our ledger estimates (see
-   `results/cost.json`). The Modal dashboard is authoritative for actual billing.
+    1,395 test rows, the released Qwen3-8B self-explainer gets 62.8 EM (paper 83.4) and the released Llama self-explainer
+    gets 18.1 (paper 63.8). `run_diag` tested one suspect: the upstream Llama collator calls `tokenizer(text)` with
+    defaults, which prepends a second `<|begin_of_text|>`. Adding that extra BOS does not change the released-checkpoint
+    scores (QQ still 62.8, LL 18.2). Separately, re-deriving the Llama *target's* stored answers from the stored prompt
+    strings matches 98.1% (no-hint) and 99.5% (hint) only with that extra BOS; without it, agreement is 86.2% and 86.6%.
+    So the labels look like they were built with the extra BOS, but the same change does not recover Table 6 for the
+    released explainers. The released models are custom classes (`ContinuousQwen3ForCausalLM`, `LlamaWithIntervention`)
+    loaded here as plain `Qwen3ForCausalLM` and `LlamaForCausalLM` from the same weights. The verdict rests on our own
+    LoRA-trained explainers, whose Qwen self-explainer mean (84.1 across three seeds) does land on the paper's 83.4.
+    The released-checkpoint numbers are in `results/raw/released_*` and `results/raw/diag.json` and are not used in any claim.
+11. **Budget and compute.** Modal billing for this paper on 2026-12-05 is $15.29 (`results/cost.json`). The seeds 1–2 plus
+    diagnostic round was $9.50, under the $11 cap for that round. One preemptible H100, `max_containers=1`. The Modal
+    dashboard is authoritative.

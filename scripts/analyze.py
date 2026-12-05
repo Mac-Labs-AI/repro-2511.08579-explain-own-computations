@@ -75,7 +75,7 @@ def main():
         if not tags: continue
         ems = [out["runs"][t]["em"] for t in tags]
         joint = pd.concat([runs[t][["em"]].rename(columns={"em": t}) for t in tags], axis=1, join="inner")
-        em_mat[pair] = joint.mean(1)
+        em_mat[pair] = joint.mean(axis=1)
         out["pairs"][pair] = dict(name=NAMES[pair], seeds=[int(t.split("_s")[-1]) for t in tags], em_per_seed=ems,
                                   em_mean=float(np.mean(ems)),
                                   em_seed_sd=float(np.std(ems, ddof=1)) if len(ems) > 1 else None,
@@ -99,6 +99,21 @@ def main():
         z = np.zeros(len(j))
         for key, v in (("self_effect_S", s_vec.values), ("explainer_effect_B_qwen_minus_llama", b_vec.values)):
             d, lo, hi = boot(v, z); out["contrasts"][key] = dict(diff=d, ci95=[lo, hi], n=len(j))
+
+    # ---- seed-level contrasts: each contrast per seed, mean, SD and a t-interval across seeds (training variance)
+    from scipy import stats
+    common = sorted(set.intersection(*[set(v["seeds"]) for v in out["pairs"].values()])) if len(out["pairs"]) == 4 else []
+    if len(common) >= 2:
+        def em(p, sd): return out["runs"][f"lora_{p}_s{sd}"]["em"]
+        defs = {"delta_Q": lambda sd: em("qq", sd) - em("lq", sd), "delta_L": lambda sd: em("ll", sd) - em("ql", sd),
+                "self_effect_S": lambda sd: ((em("qq", sd) - em("lq", sd)) + (em("ll", sd) - em("ql", sd))) / 2,
+                "explainer_effect_B": lambda sd: ((em("qq", sd) - em("lq", sd)) - (em("ll", sd) - em("ql", sd))) / 2}
+        out["seed_contrasts"] = {}
+        for k, fn in defs.items():
+            v = np.array([fn(sd) for sd in common]); n = len(v); m = v.mean(); sd_ = v.std(ddof=1)
+            h = stats.t.ppf(0.975, n - 1) * sd_ / np.sqrt(n)
+            out["seed_contrasts"][k] = dict(seeds=common, per_seed=v.tolist(), mean=float(m), sd=float(sd_),
+                                            t_ci95=[float(m - h), float(m + h)], all_seeds_positive=bool((v > 0).all()))
 
     # ---- verdict (DECISION_RULE.md)
     verdict = "incomplete"
@@ -144,6 +159,11 @@ def main():
            "explainer_effect_B_qwen_minus_llama": ((83.4 - 58.1) - (63.8 - 56.7)) / 2}
     for k, v in out["contrasts"].items():
         if v: L.append(f"| {k} | {pap[k]:.1f} | {v['diff']:.1f} | [{v['ci95'][0]:.1f}, {v['ci95'][1]:.1f}] | {v['n']} |")
+    if "seed_contrasts" in out:
+        L += ["", "| Contrast across seeds | Per-seed | Mean | SD | t 95% CI (n seeds) |", "|---|---|---|---|---|"]
+        for k, v in out["seed_contrasts"].items():
+            L.append(f"| {k} | {', '.join(f'{x:.1f}' for x in v['per_seed'])} | {v['mean']:.1f} | {v['sd']:.1f} | "
+                     f"[{v['t_ci95'][0]:.1f}, {v['t_ci95'][1]:.1f}] ({len(v['per_seed'])}) |")
     L += ["", f"**Verdict (DECISION_RULE.md): {verdict}**"]
     (Path(a.out) / "summary.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

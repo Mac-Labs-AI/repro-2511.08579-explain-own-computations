@@ -1,0 +1,12 @@
+{
+ "tag": "lora_qq_s2_ep1",
+ "n": 1395,
+ "exact_match": 0.8272401433691756,
+ "exact_match_se": 0.010121622001842757,
+ "content_match": 0.886021505376344,
+ "valid": 1.0,
+ "eval_seconds": 30.033284425735474,
+ "pair": "qq",
+ "seed": 2,
+ "epoch": 1
+}
