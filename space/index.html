@@ -27,7 +27,7 @@
 <body>
 <main>
   <h1>Models do explain themselves better than they explain each other, on both targets</h1>
-  <p class="sub">Private extra reproduction of <a href="https://arxiv.org/abs/2511.08579">arXiv 2511.08579</a>, Table 2 and Table 6 (input ablation). Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Author code pinned at <code>594d533</code>.</p>
+  <p class="sub">Extra reproduction of <a href="https://arxiv.org/abs/2511.08579">arXiv 2511.08579</a>, Table 2 and Table 6 (input ablation). Mackenzie Arevalo, Mac Labs AI. Not one of the five NeurIPS 2026 ML-Intern Repro submissions. Author code pinned at <code>594d533</code>.</p>
 
   <div class="verdict">
     <strong>Verdict: verified</strong> (pre-registered rule in <code>DECISION_RULE.md</code>).
@@ -63,7 +63,7 @@
       <tr><td>Explainer effect (Qwen minus Llama, mean over targets)</td><td>9.1</td><td>7.7</td><td>[6.3, 9.2]</td><td>[4.2, 11.3]</td></tr>
     </tbody>
   </table>
-  <p>The Llama-target gap is smaller (6.0 points) than the Qwen-target gap (21.5), and noisier across seeds (8.8, 4.2, 5.0). The three-seed t-interval for that contrast includes 0; all three seeds are still positive. The verdict uses the pre-registered question-level bootstrap, which excludes 0. About 36% of the Qwen-target gap is explainer strength rather than self-access. Full tables, deviations, and the decision rule are in the private GitHub repository and the traces dataset.</p>
+  <p>The Llama-target gap is smaller (6.0 points) than the Qwen-target gap (21.5), and noisier across seeds (8.8, 4.2, 5.0). The three-seed t-interval for that contrast includes 0; all three seeds are still positive. The verdict uses the pre-registered question-level bootstrap, which excludes 0. About 36% of the Qwen-target gap is explainer strength rather than self-access. Full tables, deviations, and the decision rule are in the GitHub repository and the traces dataset.</p>
 
   <h2>Spend and method</h2>
   <p>Modal spend $15.29 actual (billing report), including a $9.50 round for seeds 1–2 and a diagnostic, under a $11 cap for that round. One preemptible H100 at a time, LoRA rank 64, two epochs, not the paper’s 2×H100 full fine-tune. The authors’ released checkpoints do not reproduce Table 6 in our evaluator (Qwen self-explainer 62.8, Llama self-explainer 18.1) and are not used in the verdict.</p>

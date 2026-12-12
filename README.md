@@ -2,7 +2,7 @@
 
 **Author:** Mackenzie Arevalo, Mac Labs AI
 
-Private extra reproduction (not one of the NeurIPS 2026 ML-Intern Repro submissions).
+Extra reproduction (not one of the NeurIPS 2026 ML-Intern Repro submissions).
 Paper: [Training Language Models to Explain Their Own Computations](https://arxiv.org/abs/2511.08579) (Li, Guo, Huang, Steinhardt, Andreas).
 Author code and data: [TransluceAI/introspective-interp](https://github.com/TransluceAI/introspective-interp) at `594d533`.
 
